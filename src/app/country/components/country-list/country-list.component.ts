@@ -1,0 +1,23 @@
+import { CommonModule, DecimalPipe } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { Country } from '../../interfaces/country.interface';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'country-list',
+  standalone: true,
+  imports: [
+    CommonModule,
+    DecimalPipe,
+    RouterLink
+],
+  templateUrl: './country-list.component.html',
+})
+export class CountryListComponent {
+
+  countries = input.required<Country[]>();
+
+  errorMessage = input<string | unknown>();
+  isLoading = input<boolean>(false);
+  isEmpty = input<boolean>(false);
+}
